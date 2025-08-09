@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>TFA Packs — Neon V4.2</title>
+<style>
+:root{
+  --bg:#0a0f1a;
+  --panel:#0f1626;
+  --muted:#93a4c1;
+  --ink:#eaf1ff;
+  --accent:#6df7c1;
+  --accent2:#8a7dff;
+  --chip:#1a2235;
+  --good:#00d68f;
+  --warn:#ffd257;
+  --danger:#ff5f70;
+  --gold:#ffd257;
+  --silver:#c9d3e3;
+  --bronze:#a8744f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 10% -10%, #14213a 0%, transparent 60%),
+              radial-gradient(800px 600px at 90% 10%, #1b2b4a 0%, transparent 50%),
+              var(--bg);color:var(--ink);font:500 16px/1.4 system-ui,-apple-system,Segoe UI,Roboto}
+header{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 16px;position:sticky;top:0;background:linear-gradient(180deg, rgba(10,15,26,.95), rgba(10,15,26,.6) 60%, transparent);backdrop-filter:saturate(130%) blur(12px);z-index:9}
+.brand{display:flex;gap:10px;align-items:center}
+.logo{width:28px;height:28px;border-radius:8px;background:conic-gradient(from 210deg, #6df7c1, #8a7dff, #00e0ff, #6df7c1);box-shadow:0 0 18px #8a7dff55 inset}
+h1{margin:0;font-weight:700;font-size:18px}
+.pill{padding:8px 12px;border-radius:14px;background:#10182a;color:#cfe3ff;border:1px solid #1e2b45;display:flex;gap:8px;align-items:center}
+button,.btn{background:#17233a;border:1px solid #263352;color:#e8f2ff;border-radius:12px;padding:10px 14px;font-weight:700}
+button.primary{background:linear-gradient(180deg,#1dd6a2,#12b885);border-color:#12b885;color:#03241a}
+button.ghost{background:transparent;border-color:#2b3a5d;color:#cfe3ff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:16px}
+.card{background:linear-gradient(180deg,#121a2b, #0f1626 60%);border:1px solid #1b2742;border-radius:18px;min-height:120px;padding:18px;display:flex;align-items:flex-end;position:relative;overflow:hidden}
+.card .tag{position:absolute;top:10px;left:10px;background:#00d68f15;border:1px solid #00d68f66;color:#8effd6;padding:4px 8px;border-radius:999px;font-size:12px}
+.card h2{margin:0;font-size:28px;letter-spacing:.3px}
+.section{padding:12px 16px 2px;color:#cfe3ff9c}
+.nav{position:fixed;bottom:12px;left:0;right:0;display:flex;gap:12px;justify-content:center;z-index:8}
+.nav button{border-radius:20px;padding:10px 16px}
+.hidden{display:none}
+hr.sep{border:none;height:1px;background:#223252;margin:14px 0}
+/* Store */
+.pack{background:linear-gradient(180deg,#121a2b,#0f1626);border:1px solid #203052;border-radius:16px;padding:14px;margin:8px 0}
+.pack h3{margin:0 0 6px}
+.small{font-size:13px;color:#9fb2d6}
+.badge{display:inline-block;background:#1d2a46;border:1px solid #2b3a5d;border-radius:999px;padding:4px 8px;margin-right:6px;font-size:12px}
+/* Reveal overlay */
+#overlay{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;backdrop-filter:blur(6px);z-index:20}
+.reveal{width:min(720px,92vw);max-height:86vh;overflow:auto;background:linear-gradient(180deg,#0e1524,#0b1220);border:1px solid #243255;border-radius:18px;padding:16px;box-shadow:0 20px 60px #0009}
+.flash{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .45s}
+.flash.show{opacity:.95}
+.cardRow{border:1px solid #313f62;border-radius:16px;padding:14px;margin:10px 0;background:linear-gradient(180deg,#0e1524,#0b1220)}
+.title{font-size:18px;font-weight:800;margin-bottom:4px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.tag2{padding:6px 10px;border-radius:999px;border:1px solid #324166;background:#17233a;font-size:12px;color:#cfe3ff}
+.value{margin-left:auto;font-weight:800;color:#ffd257}
+.flex{display:flex;gap:10px;align-items:center}
+/* boards */
+.board{background:#121a2b;border:1px solid #213151;border-radius:16px;padding:12px;margin:8px 0}
+/* Inputs */
+input[type="number"],input[type="text"],select,textarea{width:100%;background:#10182a;border:1px solid #263352;border-radius:12px;color:#eaf1ff;padding:10px}
+textarea{height:120px}
+/* Rarity colored outlines */
+.bronzeO{box-shadow:0 0 0 2px var(--bronze) inset}
+.silverO{box-shadow:0 0 0 2px var(--silver) inset}
+.goldO{box-shadow:0 0 0 2px var(--gold) inset}
+.iconO{box-shadow:0 0 0 2px #fff8e2 inset}
+.heroO{box-shadow:0 0 0 2px #e9436a inset}
+.fsO{box-shadow:0 0 0 2px #6a2cff inset}
+/* Chips in list */
+.kv{display:inline-flex;gap:6px;align-items:center;background:#10182a;border:1px solid #233353;border-radius:999px;padding:4px 8px;margin:4px 6px 0 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo"></div><h1>TFA Packs — <span id="themeName">Neon</span></h1></div>
+  <div class="pill">🪙 <span id="coins">0</span></div>
+  <button class="ghost" id="giftBtn">Daily +100k</button>
+</header>
+
+<div id="screen-home">
+  <div class="grid">
+    <div class="card" onclick="nav('store')"><span class="tag">NEW</span><h2>Packs</h2></div>
+    <div class="card" onclick="nav('club')"><h2>Club</h2></div>
+    <div class="card" onclick="nav('sbc')"><h2>SBC</h2></div>
+    <div class="card" onclick="nav('info')"><h2>Info / Admin</h2></div>
+    <div class="card" onclick="nav('sim')"><h2>Play</h2></div>
+  </div>
+  <div class="section">
+    <div class="board">
+      <b>How to play</b><br/>
+      Buy packs, enjoy a <b>full-screen flash</b>, send players to your club, Quick Sell for coins, complete SBCs, play the simulator, and claim daily gifts.
+    </div>
+  </div>
+</div>
+
+<div id="screen-store" class="hidden">
+  <div class="section">Store Packs</div>
+  <div id="packs"></div>
+  <div class="section">My Packs</div>
+  <div id="myPacks"></div>
+</div>
+
+<div id="screen-club" class="hidden">
+  <div class="section">My Club</div>
+  <div id="clubList"></div>
+</div>
+
+<div id="screen-sbc" class="hidden">
+  <div class="section">SBC</div>
+  <div class="board"><b>80+ (11)</b><div class="small">Reward: Premium Gold (5)</div>
+    <button onclick="doSBC(80,'prem_gold')">Auto-fill & Submit</button></div>
+  <div class="board"><b>85+ (11)</b><div class="small">Reward: Rare Mega (5)</div>
+    <button onclick="doSBC(85,'rare_mega')">Auto-fill & Submit</button></div>
+  <div class="board"><b>88+ (11)</b><div class="small">Reward: Icon (3)</div>
+    <button onclick="doSBC(88,'icon')">Auto-fill & Submit</button></div>
+</div>
+
+<div id="screen-sim" class="hidden">
+  <div class="section">Match Simulator</div>
+  <div class="board">
+    <label>Difficulty</label>
+    <select id="simDiff"><option value="easy">Easy</option><option value="med">Medium</option><option value="hard">Hard</option></select>
+    <button onclick="runSim()">Play</button>
+    <div id="simResult" class="small" style="margin-top:8px"></div>
+  </div>
+</div>
+
+<div id="screen-info" class="hidden">
+  <div class="section">Info & Rosters</div>
+  <div class="board">
+    <div id="adminLocked">
+      <b>Admin tools</b><br/>
+      <div class="small">Enter PIN to unlock editor.</div>
+      <div class="flex" style="margin-top:8px">
+        <input id="pin" type="number" placeholder="PIN (2808)" />
+        <button onclick="unlock()">Unlock</button>
+      </div>
+    </div>
+    <div id="adminPanel" class="hidden">
+      <b>Admin</b> — Packs, Simulator rewards, Leagues & Players
+      <hr class="sep"/>
+      <b>Edit Packs</b>
+      <div id="packEditor"></div>
+      <button onclick="savePacks()">Save Packs</button>
+      <hr class="sep"/>
+      <b>Simulator Rewards</b>
+      <div class="small">Coins for Easy/Medium/Hard wins</div>
+      <div class="flex">
+        <label class="kv">Easy <input id="rEasy" type="number" value="2000" style="width:100px;margin-left:8px"></label>
+        <label class="kv">Med <input id="rMed" type="number" value="6000" style="width:100px;margin-left:8px"></label>
+        <label class="kv">Hard <input id="rHard" type="number" value="15000" style="width:120px;margin-left:8px"></label>
+      </div>
+      <button onclick="saveSimRewards()">Save Rewards</button>
+      <hr class="sep"/>
+      <b>Manage Leagues</b>
+      <div class="flex"><input id="newLeague" placeholder="New league name"><button onclick="addLeague()">Add league</button></div>
+      <div id="leagueList" class="small" style="margin-top:6px"></div>
+      <div class="small" style="margin-top:10px">Import players JSON into selected league (template keys: name,ovr,pos,club,league,nation,tier,value)</div>
+      <select id="leagueSelect"></select>
+      <textarea id="jsonBox" placeholder='[{"name":"John Doe","ovr":80,"pos":"ST","club":"Test","league":"Premier League","nation":"England"}]'></textarea>
+      <button onclick="importPlayers()">Import to League</button>
+      <hr class="sep"/>
+      <b>Save management</b><br/>
+      <button onclick="exportSave()">Export Save</button>
+      <button onclick="importSave()">Import Save</button>
+      <button class="ghost" onclick="hardReset()">Hard Reset</button>
+    </div>
+  </div>
+</div>
+
+<div class="nav">
+  <button onclick="nav('home')">Home</button>
+  <button onclick="nav('store')">Store</button>
+  <button onclick="nav('club')">Club</button>
+  <button onclick="nav('sbc')">SBC</button>
+  <button onclick="nav('info')">Info</button>
+</div>
+
+<!-- Overlay / Reveal -->
+<div id="overlay"><div class="reveal">
+  <div class="flex" style="justify-content:space-between;align-items:center">
+    <div class="title" id="revealTitle">Results</div>
+    <button class="ghost" onclick="closeOverlay()">Close</button>
+  </div>
+  <div id="revealList"></div>
+</div></div>
+<div id="flash" class="flash"></div>
+
+<script>
+// ---------- UTIL ----------
+const $ = sel => document.querySelector(sel);
+const $$ = sel => document.querySelectorAll(sel);
+const flag = nation => {
+  // lightweight nation->emoji map (subset + fallback)
+  const map = {
+    "England":"🇬🇧","Spain":"🇪🇸","France":"🇫🇷","Germany":"🇩🇪","Italy":"🇮🇹","Portugal":"🇵🇹","Netherlands":"🇳🇱",
+    "Argentina":"🇦🇷","Brazil":"🇧🇷","Uruguay":"🇺🇾","Belgium":"🇧🇪","Sweden":"🇸🇪","Japan":"🇯🇵","Norway":"🇳🇴",
+    "Mexico":"🇲🇽","Colombia":"🇨🇴","Ecuador":"🇪🇨","Wales":"🏴","Scotland":"🏴","Morocco":"🇲🇦","Poland":"🇵🇱"
+  };
+  return map[nation] || "🏳️";
+};
+const stadium = "🏟️";
+const fmt = n => n.toLocaleString();
+
+// ---------- STATE ----------
+const DBKEY = "tfa_v42";
+let S = JSON.parse(localStorage.getItem(DBKEY) || "null");
+if(!S){
+  S = {
+    coins: 600000,
+    lastGift: 0,
+    myPacks: [],
+    leagues: {}, // league -> players[]
+    packs: {},   // key -> def
+    simRewards: {easy:2000, med:6000, hard:15000},
+    adminPin: "2808"
+  };
+  seed();
+  save();
+}
+function save(){ localStorage.setItem(DBKEY, JSON.stringify(S)); ui(); }
+
+// ---------- SEED DATA ----------
+function seed(){
+  // Packs (same keys as before + sources)
+  const defs = [
+    {key:"bronze", title:"Bronze (5)", price:500, min:50, max:64, cards:5, rare:1, common:4, source:"bronze"},
+    {key:"silver", title:"Silver (5)", price:2500, min:65, max:74, cards:5, rare:2, common:3, source:"silver"},
+    {key:"gold", title:"Gold (5)", price:6500, min:75, max:83, cards:5, rare:2, common:3, source:"gold"},
+    {key:"prem_gold", title:"Premium Gold (5)", price:9000, min:76, max:83, cards:5, rare:3, common:2, source:"all"},
+    {key:"rare_mega", title:"Rare Mega (5)", price:32000, min:80, max:90, cards:5, rare:4, common:1, source:"all"},
+    {key:"ultimate", title:"Ultimate (3)", price:110000, min:84, max:96, cards:3, rare:3, common:0, source:"all"},
+    {key:"hero", title:"Hero (3)", price:280000, min:85, max:94, cards:3, rare:3, common:0, source:"hero"},
+    {key:"icon", title:"Icon (3)", price:450000, min:88, max:97, cards:3, rare:3, common:0, source:"icon"},
+    {key:"fs", title:"Future Stars (1)", price:50000, min:87, max:92, cards:1, rare:1, common:0, source:"fs"}
+  ];
+  defs.forEach(p=>S.packs[p.key]=p);
+  // Leagues: small seed (Prem, LaLiga, Bundesliga, Serie A, Ligue 1) + Icons + Heroes + FS
+  function addL(l, arr){ if(!S.leagues[l]) S.leagues[l]=[]; S.leagues[l].push(...arr); }
+  addL("Premier League",[
+    {name:"Luis Diaz",ovr:82,pos:"LW",club:"Liverpool",league:"Premier League",nation:"Colombia"},
+    {name:"Alexander Isak",ovr:83,pos:"ST",club:"Newcastle United",league:"Premier League",nation:"Sweden"},
+    {name:"Cole Palmer",ovr:88,pos:"RW",club:"Chelsea",league:"Premier League",nation:"England",type:"FS",value:180000},
+    {name:"Rico Lewis",ovr:86,pos:"RB",club:"Manchester City",league:"Premier League",nation:"England",type:"FS",value:150000},
+    {name:"Harry Maguire",ovr:79,pos:"CB",club:"Manchester United",league:"Premier League",nation:"England"},
+    {name:"Conor Gallagher",ovr:80,pos:"CM",club:"Chelsea",league:"Premier League",nation:"England"}
+  ]);
+  addL("LaLiga",[
+    {name:"Ferran Torres",ovr:81,pos:"LW",club:"Barcelona",league:"LaLiga",nation:"Spain"},
+    {name:"Lamine Yamal",ovr:90,pos:"RW",club:"Barcelona",league:"LaLiga",nation:"Spain",type:"FS",value:210000},
+    {name:"Endrick",ovr:89,pos:"ST",club:"Real Madrid",league:"LaLiga",nation:"Brazil",type:"FS",value:200000}
+  ]);
+  addL("Bundesliga",[
+    {name:"Julian Brandt",ovr:83,pos:"CAM",club:"Borussia Dortmund",league:"Bundesliga",nation:"Germany"},
+    {name:"David Raum",ovr:81,pos:"LB",club:"RB Leipzig",league:"Bundesliga",nation:"Germany"}
+  ]);
+  addL("Serie A",[
+    {name:"Teun Koopmeiners",ovr:82,pos:"CM",club:"Atalanta",league:"Serie A",nation:"Netherlands"},
+    {name:"Denzel Dumfries",ovr:81,pos:"RB",club:"Inter Milan",league:"Serie A",nation:"Netherlands"}
+  ]);
+  addL("Ligue 1",[
+    {name:"Vitinha",ovr:82,pos:"CM",club:"Paris Saint-Germain",league:"Ligue 1",nation:"Portugal"},
+    {name:"Lucas Hernández",ovr:82,pos:"LB",club:"Paris Saint-Germain",league:"Ligue 1",nation:"France"}
+  ]);
+  addL("Icons",[
+    {name:"Thierry Henry",ovr:95,pos:"ST",club:"Icons",league:"Icons",nation:"France",tier:"icon",value:112500},
+    {name:"Ronaldo Nazário",ovr:97,pos:"ST",club:"Icons",league:"Icons",nation:"Brazil",tier:"icon",value:250000},
+    {name:"George Best",ovr:95,pos:"RW",club:"Icons",league:"Icons",nation:"Northern Ireland",tier:"icon",value:112500}
+  ]);
+  addL("Heroes",[
+    {name:"Mario Gómez",ovr:89,pos:"ST",club:"Heroes",league:"Heroes",nation:"Germany",tier:"hero",value:60000},
+    {name:"Gennaro Gattuso",ovr:90,pos:"CDM",club:"Heroes",league:"Heroes",nation:"Italy",tier:"hero",value:80000},
+    {name:"Jorge Campos",ovr:88,pos:"GK",club:"Heroes",league:"Heroes",nation:"Mexico",tier:"hero",value:50000}
+  ]);
+  // Empty club
+  S.club = [];
+}
+// ---------- ECON ----------
+function quickSellValue(p){
+  if(p.value) return p.value;
+  const o = p.ovr||0;
+  // price table from earlier brief
+  let v=100;
+  if(o<=64) v=100;
+  else if(o<=74) v=200;
+  else if(o<=79) v=350;
+  else if(o<=82) v=750;
+  else if(o<=84) v=2000;
+  else if(o==85) v=2500;
+  else if(o==86) v=3000;
+  else if(o==87) v=5000;
+  else if(o==88) v=8000;
+  else if(o==89) v=12000;
+  else if(o==90) v=18000;
+  else if(o==91) v=25000;
+  else if(o==92) v=30000;
+  else if(o==93) v=50000;
+  else if(o==94) v=75000;
+  else if(o==95) v=90000;
+  else if(o==96) v=100000;
+  else if(o==97) v=200000;
+  else if(o>=98) v=250000;
+  if(p.tier==="icon") v=Math.max(v, 30000);
+  if(p.tier==="hero") v=Math.max(v, 40000);
+  if(p.type==="FS") v=Math.max(v, 150000);
+  return v;
+}
+// ---------- UI ----------
+function ui(){
+  $("#coins").textContent = fmt(S.coins);
+  renderStore();
+  renderMyPacks();
+  renderClub();
+  renderAdmin();
+}
+function nav(which){
+  ["home","store","club","sbc","info","sim"].forEach(id=>$("#screen-"+id).classList.add("hidden"));
+  $("#screen-"+which).classList.remove("hidden");
+  // pack editor refresh
+  if(which==="info") renderAdmin();
+}
+$("#giftBtn").onclick = () => {
+  const now = Date.now();
+  if(now - S.lastGift < 20*60*60*1000){ alert("Come back later for your gift!"); return; }
+  S.lastGift = now; S.coins += 100000; save();
+};
+
+function renderStore(){
+  const cont = $("#packs"); cont.innerHTML = "";
+  Object.values(S.packs).forEach(pk=>{
+    const div = document.createElement("div"); div.className="pack";
+    div.innerHTML = `<h3>${pk.title}</h3>
+      <div class="small">Price: 🪙 ${fmt(pk.price)} • ${pk.cards} cards • ${pk.rare} rare / ${pk.common} common • Min ${pk.min}–Max ${pk.max} • Source: <code>${pk.source}</code></div>
+      <button onclick="buyPack('${pk.key}')">Buy</button>`;
+    cont.appendChild(div);
+  });
+}
+function renderMyPacks(){
+  const cont=$("#myPacks"); cont.innerHTML="";
+  if(!S.myPacks.length){ cont.innerHTML = `<div class="small">No queued packs.</div>`; return; }
+  S.myPacks.forEach((key,i)=>{
+    const pk=S.packs[key]; if(!pk) return;
+    const d=document.createElement("div"); d.className="pack";
+    d.innerHTML=`<div class="flex"><b>${pk.title}</b><span class="badge">Queued</span><span style="flex:1"></span>
+                 <button onclick="openQueued(${i})">Open</button></div>`;
+    cont.appendChild(d);
+  });
+}
+function renderClub(){
+  const c=$("#clubList"); c.innerHTML="";
+  if(!S.club.length){ c.innerHTML=`<div class="small">No players yet.</div>`; return; }
+  S.club.forEach((p,idx)=>{
+    const row=document.createElement("div"); row.className="cardRow";
+    row.innerHTML=`<div class="flex"><div class="title">${p.ovr||"--"} · ${p.name}</div>
+      <span class="value">💰 ${fmt(quickSellValue(p))}</span></div>
+      <div class="tags">
+        <span class="tag2">${p.pos||"??"}</span>
+        <span class="tag2">${stadium} ${p.club||"-"}</span>
+        <span class="tag2">${p.league||"-"}</span>
+        <span class="tag2">${flag(p.nation||"-")} ${p.nation||"-"}</span>
+      </div>
+      <button class="ghost" onclick="qsFromClub(${idx})">Quick Sell</button>`;
+    c.appendChild(row);
+  });
+}
+
+// ---------- PACKS ----------
+function poolBySource(source,min,max){
+  let arr=[];
+  const pushL = (name)=>{ if(S.leagues[name]) arr=arr.concat(S.leagues[name]); };
+  if(source==="bronze"){ pushL("Premier League"); pushL("LaLiga"); pushL("Bundesliga"); pushL("Serie A"); pushL("Ligue 1"); arr=arr.filter(p=> (p.ovr||0)<=64 ); }
+  else if(source==="silver"){ pushL("Premier League"); pushL("LaLiga"); pushL("Bundesliga"); pushL("Serie A"); pushL("Ligue 1"); arr=arr.filter(p=> (p.ovr||0)>=65 && (p.ovr||0)<=74 ); }
+  else if(source==="gold"){ pushL("Premier League"); pushL("LaLiga"); pushL("Bundesliga"); pushL("Serie A"); pushL("Ligue 1"); arr=arr.filter(p=> (p.ovr||0)>=75 && (p.ovr||0)<=83 ); }
+  else if(source==="icon"){ pushL("Icons"); }
+  else if(source==="hero"){ pushL("Heroes"); }
+  else if(source==="fs"){ // Future Stars across leagues
+    let all=[]; Object.values(S.leagues).forEach(L=>all=all.concat(L));
+    arr = all.filter(p=>p.type==="FS");
+  } else {
+    Object.values(S.leagues).forEach(L=>arr=arr.concat(L));
+  }
+  // OVR clamp
+  arr = arr.filter(p => (p.ovr||0) >= (min||0) && (p.ovr||0) <= (max||99));
+  return arr;
+}
+function rand(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function buyPack(key){
+  const pk=S.packs[key]; if(!pk) return;
+  if(S.coins<pk.price){ alert("Not enough coins."); return;}
+  S.coins-=pk.price; save();
+  // draw now
+  const res = drawPack(pk);
+  reveal(res, pk.title);
+  // add to club
+  S.club.push(...res);
+  save();
+}
+function openQueued(i){
+  const key=S.myPacks.splice(i,1)[0]; const pk=S.packs[key]; if(!pk){ save(); return;}
+  const res = drawPack(pk);
+  reveal(res, pk.title);
+  S.club.push(...res); save();
+}
+function drawPack(pk){
+  const pool = poolBySource(pk.source, pk.min, pk.max);
+  if(!pool.length){ alert("No players match this pack; add more rosters in Info."); return []; }
+  // rare/common split = just sample from pool; rare bias: prefer higher ovr or special
+  let res=[];
+  for(let i=0;i<pk.cards;i++){
+    let choice;
+    if(i < pk.rare){
+      // choose from top quartile or special
+      const sorted = [...pool].sort((a,b)=>(b.ovr||0)-(a.ovr||0));
+      const top = sorted.slice(0, Math.max(1, Math.floor(sorted.length*0.25)));
+      const specials = pool.filter(p=> (p.tier==="icon"||p.tier==="hero"||p.type==="FS"));
+      const bag = [...top, ...specials, ...top]; // weight top
+      choice = rand(bag.length?bag:pool);
+    } else {
+      choice = rand(pool);
+    }
+    res.push(structuredClone(choice));
+  }
+  return res;
+}
+// ---------- REVEAL ----------
+function reveal(players, title){
+  if(!players||!players.length) return;
+  $("#revealTitle").textContent = `You opened: ${title}`;
+  const list=$("#revealList"); list.innerHTML="";
+  // flash by best rarity
+  const best = bestTier(players);
+  doFlash(best);
+  players.forEach((p)=>{
+    const row=document.createElement("div");
+    row.className="cardRow "+outlineClass(p);
+    row.innerHTML=`<div class="flex"><div class="title">${p.ovr||"--"} · ${p.name}${p.type?` (${p.type})`:""}</div>
+      <span class="value">💰 ${fmt(quickSellValue(p))}</span></div>
+      <div class="tags">
+        <span class="tag2">${p.pos||"??"}</span>
+        <span class="tag2">${stadium} ${p.club||"-"}</span>
+        <span class="tag2">${p.league||"-"}</span>
+        <span class="tag2">${flag(p.nation||"-")} ${p.nation||"-"}</span>
+      </div>
+      <button class="ghost" onclick="qsFromReveal('${p.name}', ${p.ovr||0})">Quick Sell</button>`;
+    list.appendChild(row);
+  });
+  $("#overlay").style.display="flex";
+}
+function closeOverlay(){ $("#overlay").style.display="none"; }
+function outlineClass(p){
+  if(p.tier==="icon") return "iconO";
+  if(p.tier==="hero") return "heroO";
+  if(p.type==="FS") return "fsO";
+  if((p.ovr||0)>=83) return "goldO";
+  if((p.ovr||0)>=65) return "silverO";
+  return "bronzeO";
+}
+function bestTier(arr){
+  if(arr.some(p=>p.tier==="icon")) return "icon";
+  if(arr.some(p=>p.tier==="hero")) return "hero";
+  if(arr.some(p=>p.type==="FS")) return "fs";
+  const max=Math.max(...arr.map(p=>p.ovr||0));
+  if(max>=83) return "gold";
+  if(max>=65) return "silver";
+  return "bronze";
+}
+function doFlash(kind){
+  const el=$("#flash");
+  const colors = {bronze:"rgba(168,116,79,.9)",silver:"rgba(201,211,227,.92)",gold:"rgba(255,210,87,.9)",icon:"rgba(255,248,226,.95)",hero:"rgba(233,67,106,.92)",fs:"rgba(106,44,255,.93)"};
+  el.style.background = colors[kind] || "rgba(0,0,0,.8)";
+  el.classList.add("show"); setTimeout(()=>el.classList.remove("show"), 420);
+}
+// quick sell
+function qsFromReveal(name,ovr){
+  // find first in club
+  const idx = S.club.findIndex(p=>p.name===name && (p.ovr||0)===ovr);
+  if(idx>-1){ const v=quickSellValue(S.club[idx]); S.club.splice(idx,1); S.coins+=v; save(); }
+}
+function qsFromClub(idx){
+  const p=S.club[idx]; if(!p) return;
+  if(!confirm(`Quick sell ${p.name} for ${fmt(quickSellValue(p))}?`)) return;
+  S.coins+=quickSellValue(p); S.club.splice(idx,1); save();
+}
+
+// ---------- SBC ----------
+function doSBC(threshold, rewardKey){
+  // choose 11 eligible from club
+  const elig = S.club.filter(p=>(p.ovr||0)>=threshold);
+  if(elig.length<11){ alert("Not enough players meeting the rating requirement."); return; }
+  // remove the lowest 11
+  elig.sort((a,b)=>(a.ovr||0)-(b.ovr||0));
+  const toRemove = elig.slice(0,11);
+  toRemove.forEach(pr=>{
+    const i = S.club.indexOf(pr);
+    if(i>-1) S.club.splice(i,1);
+  });
+  S.myPacks.push(rewardKey); save();
+  alert("SBC submitted! Reward moved to My Packs.");
+  nav('store'); renderMyPacks();
+}
+
+// ---------- SIM ----------
+function runSim(){
+  const diff=$("#simDiff").value;
+  const chance = {easy:.7, med:.5, hard:.33}[diff];
+  const won = Math.random()<chance;
+  const reward = won? S.simRewards[diff] : Math.floor(S.simRewards[diff]*0.2);
+  S.coins += reward; save();
+  $("#simResult").textContent = won? `Win! Earned 🪙 ${fmt(reward)}` : `Loss. Consolation 🪙 ${fmt(reward)}.`;
+}
+
+// ---------- ADMIN ----------
+function unlock(){
+  if($("#pin").value.trim()===S.adminPin){ $("#adminLocked").classList.add("hidden"); $("#adminPanel").classList.remove("hidden"); }
+  else alert("Wrong PIN.");
+}
+function renderAdmin(){
+  // pack editor
+  const pe=$("#packEditor"); pe.innerHTML="";
+  Object.values(S.packs).forEach(pk=>{
+    const row=document.createElement("div"); row.className="board";
+    row.innerHTML=`<div class="flex" style="flex-wrap:wrap;gap:8px">
+    <b style="min-width:140px">${pk.key}</b>
+    <label class="kv">Title <input data-k="${pk.key}" data-f="title" value="${pk.title}"></label>
+    <label class="kv">Price <input data-k="${pk.key}" data-f="price" type="number" value="${pk.price}" style="width:110px"></label>
+    <label class="kv">Min <input data-k="${pk.key}" data-f="min" type="number" value="${pk.min}" style="width:80px"></label>
+    <label class="kv">Max <input data-k="${pk.key}" data-f="max" type="number" value="${pk.max}" style="width:80px"></label>
+    <label class="kv">Cards <input data-k="${pk.key}" data-f="cards" type="number" value="${pk.cards}" style="width:80px"></label>
+    <label class="kv">Rare <input data-k="${pk.key}" data-f="rare" type="number" value="${pk.rare}" style="width:80px"></label>
+    <label class="kv">Common <input data-k="${pk.key}" data-f="common" type="number" value="${pk.common}" style="width:90px"></label>
+    <label class="kv">Source <select data-k="${pk.key}" data-f="source">
+      ${["bronze","silver","gold","all","icon","hero","fs"].map(s=>`<option ${pk.source===s?"selected":""}>${s}</option>`).join("")}
+    </select></label>
+    </div>`;
+    pe.appendChild(row);
+  });
+  // leagues list
+  const LL=$("#leagueList"); LL.innerHTML = Object.keys(S.leagues).map(l=>`<span class="kv">${l} · ${S.leagues[l].length}</span>`).join("");
+  const sel=$("#leagueSelect"); sel.innerHTML = Object.keys(S.leagues).map(l=>`<option>${l}</option>`).join("");
+}
+function savePacks(){
+  // read editors
+  $$("#packEditor [data-k]").forEach(input=>{
+    const k=input.dataset.k, f=input.dataset.f, v=input.value;
+    const pk=S.packs[k]; if(!pk) return;
+    pk[f] = (["price","min","max","cards","rare","common"].includes(f)? Number(v) : v);
+  });
+  save(); alert("Packs saved.");
+}
+function saveSimRewards(){
+  S.simRewards.easy = Number($("#rEasy").value)||2000;
+  S.simRewards.med  = Number($("#rMed").value)||6000;
+  S.simRewards.hard = Number($("#rHard").value)||15000;
+  save(); alert("Simulator rewards saved.");
+}
+function addLeague(){
+  const name=$("#newLeague").value.trim(); if(!name) return;
+  if(!S.leagues[name]) S.leagues[name]=[];
+  $("#newLeague").value="";
+  save();
+}
+function importPlayers(){
+  const league=$("#leagueSelect").value;
+  try{
+    const arr=JSON.parse($("#jsonBox").value);
+    if(!Array.isArray(arr)) throw 0;
+    arr.forEach(p=>{ p.league=league; });
+    if(!S.leagues[league]) S.leagues[league]=[];
+    S.leagues[league].push(...arr);
+    save();
+    alert(`Imported ${arr.length} players to ${league}.`);
+  }catch(e){ alert("Invalid JSON."); }
+}
+
+// ---------- SAVE MGMT ----------
+function exportSave(){
+  const blob = new Blob([JSON.stringify(S,null,2)], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a=document.createElement("a"); a.href=url; a.download="tfa_save.json"; a.click();
+  URL.revokeObjectURL(url);
+}
+function importSave(){
+  const inp=document.createElement("input"); inp.type="file"; inp.accept="application/json";
+  inp.onchange = ()=>{
+    const f=inp.files[0]; const r=new FileReader();
+    r.onload = ()=>{ try{
+      const obj = JSON.parse(r.result);
+      if(obj && obj.coins!=null && obj.leagues && obj.packs){ S=obj; save(); alert("Save imported."); }
+      else alert("Not a valid save.");
+    }catch(e){ alert("Invalid file."); } };
+    r.readAsText(f);
+  };
+  inp.click();
+}
+function hardReset(){
+  if(confirm("Reset all progress?")){ localStorage.removeItem(DBKEY); location.reload(); }
+}
+
+// ---------- INIT ----------
+ui();
+</script>
+</body>
+</html>
